@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>坦克动荡</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <h1>坦克动荡</h1>
+          <p id="connection">连接中...</p>
+        </div>
+        <div class="identity">
+          <input id="nameInput" maxlength="14" placeholder="你的名字">
+          <button id="saveName">保存</button>
+        </div>
+      </section>
+
+      <section class="layout">
+        <aside class="panel">
+          <div class="panel-head">
+            <h2>房间</h2>
+            <span id="hostBadge">等待房主</span>
+          </div>
+          <div id="players" class="players"></div>
+
+          <label class="field">
+            <span>地图</span>
+            <select id="mapSelect"></select>
+          </label>
+
+          <label class="field">
+            <span>局数</span>
+            <select id="roundSelect">
+              <option value="6">6局</option>
+              <option value="9">9局</option>
+              <option value="16">16局</option>
+            </select>
+          </label>
+
+          <div class="actions">
+            <button id="readyBtn">准备</button>
+            <button id="startBtn" disabled>开始比赛</button>
+          </div>
+        </aside>
+
+        <section class="arena-wrap">
+          <canvas id="game" width="1280" height="720"></canvas>
+          <div id="touchControls" class="touch-controls">
+            <div id="stick" class="stick"><div id="knob" class="knob"></div></div>
+            <button id="fireButton" class="fire-button">开火</button>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="/game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,295 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: #111318;
+  color: #f7f3e8;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 30% 10%, #2a3141 0, #151923 38%, #0e1015 100%);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+select,
+input {
+  border: 1px solid #343b48;
+  border-radius: 8px;
+  background: #191f2a;
+  color: #f7f3e8;
+}
+
+button {
+  min-height: 42px;
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.shell {
+  width: min(1480px, 100%);
+  margin: 0 auto;
+  padding: 18px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 28px;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+#connection {
+  margin-top: 4px;
+  color: #adb7c7;
+}
+
+.identity {
+  display: flex;
+  gap: 8px;
+}
+
+.identity input {
+  width: 180px;
+  min-height: 42px;
+  padding: 0 12px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+}
+
+.panel {
+  border: 1px solid #2b3340;
+  border-radius: 8px;
+  background: rgba(16, 20, 28, 0.84);
+  padding: 14px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+#hostBadge {
+  color: #ffd23f;
+  font-size: 13px;
+}
+
+.players {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.player {
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 42px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #151a23;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+}
+
+.status {
+  color: #adb7c7;
+  font-size: 13px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: #cfd6e3;
+}
+
+.field select {
+  min-height: 42px;
+  padding: 0 10px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+#readyBtn.ready {
+  background: #315b37;
+  border-color: #51965b;
+}
+
+#startBtn {
+  background: #7c3f21;
+  border-color: #d47a42;
+}
+
+.arena-wrap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #343b48;
+  border-radius: 8px;
+  background: #0b0d11;
+  aspect-ratio: 16 / 9;
+  min-height: 280px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.touch-controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+
+.stick,
+.fire-button {
+  pointer-events: auto;
+  position: absolute;
+  bottom: 28px;
+}
+
+.stick {
+  left: 28px;
+  width: 122px;
+  height: 122px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(8, 10, 14, 0.42);
+}
+
+.knob {
+  position: absolute;
+  left: 37px;
+  top: 37px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #f7f3e8;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.fire-button {
+  right: 30px;
+  width: 104px;
+  height: 104px;
+  border-radius: 999px;
+  background: #bf3e2d;
+  border-color: #ff8c78;
+  font-weight: 800;
+}
+
+@media (max-width: 860px) {
+  body {
+    overflow: hidden;
+  }
+
+  .shell {
+    padding: 8px;
+  }
+
+  .topbar {
+    display: none;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .panel {
+    position: absolute;
+    z-index: 3;
+    left: 8px;
+    right: 8px;
+    top: 8px;
+    padding: 10px;
+    background: rgba(16, 20, 28, 0.78);
+  }
+
+  .players {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 8px;
+  }
+
+  .field,
+  .actions {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+  }
+
+  .field span {
+    display: none;
+  }
+
+  .field select,
+  .actions button {
+    min-height: 36px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .arena-wrap {
+    width: 100vw;
+    height: 100vh;
+    margin: -8px;
+    border: 0;
+    border-radius: 0;
+    aspect-ratio: auto;
+  }
+
+  .touch-controls {
+    display: block;
+  }
+}

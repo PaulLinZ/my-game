@@ -1,0 +1,12 @@
+{
+  "name": "mobile-tank-trouble",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A zero-dependency 2D multiplayer tank game for mobile and desktop browsers.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
